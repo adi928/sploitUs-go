@@ -1,6 +1,12 @@
-# Sploit-API
+# sploitUs-go
 
-Sploit-API is a lightweight Go web server that acts as a simple proxy for the [Sploitus](https://sploitus.com/) API. It exposes a single GET endpoint, allowing you to easily query exploits and tools programmatically, returning the results in cleanly structured JSON.
+A lightweight Go REST API that wraps [Sploitus](https://sploitus.com/) — built for programmatic and LLM consumption.
+
+Most exploit search tools (searchsploit, direct Vulners API, etc.) are designed for humans at a terminal. This project bridges that gap by exposing Sploitus data over a simple HTTP interface with clean JSON responses, making it easy to plug into AI agents, MCP tool chains, or any automated security workflow.
+
+**Why not just use the Vulners API directly?** Vulners manages the underlying vulnerability database but enforces strict rate limits. sploitUs-go wraps the Sploitus aggregation layer instead, adding an in-memory LRU cache on top to make repeated or high-frequency queries practical.
+
+> ⚠️ **Intended for security research, penetration testing labs, and educational use only.** Use responsibly and only against systems you have explicit permission to test.
 
 ## Features
 
